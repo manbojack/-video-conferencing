@@ -11,7 +11,7 @@ services:
       - "443:443"
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - ./config.chat.laziza.ru.json:/etc/caddy/config.chat.laziza.ru.json:ro
+      - ./config.chat.linuxa.ru.json:/etc/caddy/config.chat.linuxa.ru.json:ro
     networks:
       appnet:
 

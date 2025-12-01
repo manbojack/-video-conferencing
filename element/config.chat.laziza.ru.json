@@ -1,13 +1,13 @@
 {
   "default_server_config": {
     "m.homeserver": {
-      "base_url": "https://matrix.laziza.ru",
-      "server_name": "matrix.laziza.ru"
+      "base_url": "https://matrix.linuxa.ru",
+      "server_name": "matrix.linuxa.ru"
     }
   },
   "m.homeserver": {
-    "base_url": "https://matrix.laziza.ru",
-    "server_name": "matrix.laziza.ru"
+    "base_url": "https://matrix.linuxa.ru",
+    "server_name": "matrix.linuxa.ru"
   },
   "disable_custom_urls": false,
   "disable_guests": true,
@@ -17,12 +17,12 @@
   "default_country_code": "RU",
   "default_federate": false,
   "jitsi": {
-    "preferredDomain": "meet.laziza.ru"
+    "preferredDomain": "meet.linuxa.ru"
   },
   "widgets": [
     {
       "type": "jitsi",
-      "url": "https://meet.laziza.ru",
+      "url": "https://meet.linuxa.ru",
       "name": "Jitsi Video Call",
       "data": {
         "room_name": "test-room"

@@ -24,7 +24,7 @@
         └── synapse
             ├── data
             │	 ├── homeserver.yaml
-            │	 └── matrix.laziza.ru.signing.key
+            │	 └── matrix.linuxa.ru.signing.key
             └── docker-compose.yml
 ```
 

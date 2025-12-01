@@ -1,7 +1,7 @@
 # ./caddy/Caddyfile
 
 # Jitsi Meet
-meet.laziza.ru {
+meet.linuxa.ru {
     encode zstd gzip
 
     reverse_proxy jitsi-web:80 {
@@ -10,13 +10,13 @@ meet.laziza.ru {
 
     header {
         Content-Security-Policy "
-            default-src 'self' https://chat.laziza.ru https://meet.laziza.ru;
-            script-src 'self' 'unsafe-inline' 'unsafe-eval' https://meet.laziza.ru;
-            style-src 'self' 'unsafe-inline' https://meet.laziza.ru;
+            default-src 'self' https://chat.linuxa.ru https://meet.linuxa.ru;
+            script-src 'self' 'unsafe-inline' 'unsafe-eval' https://meet.linuxa.ru;
+            style-src 'self' 'unsafe-inline' https://meet.linuxa.ru;
             img-src * data: blob:;
-            font-src 'self' https://meet.laziza.ru;
-            connect-src 'self' https://matrix.laziza.ru https://meet.laziza.ru wss://meet.laziza.ru;
-            frame-src https://meet.laziza.ru;
+            font-src 'self' https://meet.linuxa.ru;
+            connect-src 'self' https://matrix.linuxa.ru https://meet.linuxa.ru wss://meet.linuxa.ru;
+            frame-src https://meet.linuxa.ru;
             media-src * blob:;
         "
         Referrer-Policy "no-referrer"
@@ -32,14 +32,14 @@ meet.laziza.ru {
 }
 
 # Synapse API
-matrix.laziza.ru {
+matrix.linuxa.ru {
     reverse_proxy synapse:8008 {
         header_up Host {host}
     }
 }
 
-chat.laziza.ru {
-    handle /config.chat.laziza.ru.json {
+chat.linuxa.ru {
+    handle /config.chat.linuxa.ru.json {
         root * /etc/caddy
         file_server
     }
@@ -51,7 +51,7 @@ chat.laziza.ru {
 }
 
 # Synapse Admin
-admin.laziza.ru {
+admin.linuxa.ru {
     reverse_proxy synapse-admin:80 {
         header_up Host {host}
     }

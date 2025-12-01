@@ -16,9 +16,9 @@
 
 | Домен            | Назначение                                 |
 | ---------------- | ------------------------------------------ |
-| chat.laziza.ru   | Element Web                                |
-| matrix.laziza.ru | Synapse (client API; федерация по желанию) |
-| meet.laziza.ru   | Jitsi Meet                                 |
+| chat.linuxa.ru   | Element Web                                |
+| matrix.linuxa.ru | Synapse (client API; федерация по желанию) |
+| meet.linuxa.ru   | Jitsi Meet                                 |
 
 **Сервер:**
 
@@ -48,10 +48,10 @@
 
 * Настройка Caddy для трёх хостов:
 
-  * `chat.laziza.ru → element:80`
-  * `matrix.laziza.ru → synapse:8008` (только пути `/_matrix` и `/_synapse`)
+  * `chat.linuxa.ru → element:80`
+  * `matrix.linuxa.ru → synapse:8008` (только пути `/_matrix` и `/_synapse`)
   * `:8448 → synapse:8008` (федерация, если включаем)
-  * `meet.laziza.ru → jitsi-web:80`
+  * `meet.linuxa.ru → jitsi-web:80`
 * Конфигурация и состояние: `/opt/caddy`
 * Проверка автоматического выпуска сертификатов
 
@@ -63,9 +63,9 @@
 
 ### 4. Synapse (Matrix)
 
-* Генерация конфигурации с именем сервера `matrix.laziza.ru`
+* Генерация конфигурации с именем сервера `matrix.linuxa.ru`
 * Подключение к PostgreSQL
-* Настройка `public_baseurl = https://matrix.laziza.ru/`
+* Настройка `public_baseurl = https://matrix.linuxa.ru/`
 * Слушатель HTTP:8008 внутри контейнера (TLS на Caddy)
 * Временная регистрация для создания администратора, затем отключение
 * Конфиги и ключи: `/opt/synapse/data`
@@ -75,9 +75,9 @@
 * Развертывание `vectorim/element-web` в `/opt/element`
 * Конфиг `config.json`:
 
-  * `https://matrix.laziza.ru`
-  * `preferredDomain` для Jitsi: `meet.laziza.ru`
-* Проверка входа через браузер: `https://chat.laziza.ru`
+  * `https://matrix.linuxa.ru`
+  * `preferredDomain` для Jitsi: `meet.linuxa.ru`
+* Проверка входа через браузер: `https://chat.linuxa.ru`
 
 ### 6. Jitsi Meet (без TURN)
 
@@ -85,7 +85,7 @@
 * Настройка `.env`:
 
   ```text
-  PUBLIC_URL=https://meet.laziza.ru
+  PUBLIC_URL=https://meet.linuxa.ru
   NETWORK=appnet
   DOCKER_HOST_ADDRESS=<публичный IP>
   ENABLE_P2P=false
@@ -93,7 +93,7 @@
   ```
 * Контейнер `web` → `jitsi-web`, слушает только внутри docker-сети; 80/443 наружу не публикуем (TLS на Caddy)
 * Публикация наружу только UDP 10000 для JVB
-* Проверка доступности: `https://meet.laziza.ru` и тестовый звонок на 3–5 участников
+* Проверка доступности: `https://meet.linuxa.ru` и тестовый звонок на 3–5 участников
 
 ---
 
@@ -126,11 +126,11 @@
 
 * **HTTPS проверки:**
 
-  * `https://matrix.laziza.ru/_matrix/client/versions` возвращает JSON с версиями
-  * `https://chat.laziza.ru` открывается, вход в Element возможен админом, отправка/приём сообщений работает
+  * `https://matrix.linuxa.ru/_matrix/client/versions` возвращает JSON с версиями
+  * `https://chat.linuxa.ru` открывается, вход в Element возможен админом, отправка/приём сообщений работает
 * **Jitsi:**
 
-  * В комнате Element запускается звонок, Jitsi на `meet.laziza.ru`, 3–5 участников видят и слышат друг друга
+  * В комнате Element запускается звонок, Jitsi на `meet.linuxa.ru`, 3–5 участников видят и слышат друг друга
   * UDP 10000 доступен из интернета
 * Регистрация в Synapse по умолчанию выключена после создания админа
 * Все контейнеры перезапускаются командой `docker compose up -d`

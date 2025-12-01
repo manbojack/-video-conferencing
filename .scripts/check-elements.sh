@@ -1,5 +1,5 @@
 # Element указывает на верный homeserver?
-curl -fsS https://matrix.laziza.ru/_matrix/client/versions | jq .
+curl -fsS https://matrix.linuxa.ru/_matrix/client/versions | jq .
 
 # Caddy видит контейнеры
 docker logs -f caddy

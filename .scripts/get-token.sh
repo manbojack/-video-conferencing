@@ -17,7 +17,7 @@ password=$2
 
 echo
 
-curl -s -X POST "https://matrix.laziza.ru/_matrix/client/v3/login" \
+curl -s -X POST "https://matrix.linuxa.ru/_matrix/client/v3/login" \
   -H "Content-Type: application/json" \
   -d "{
         \"type\": \"m.login.password\",

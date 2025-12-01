@@ -1,5 +1,5 @@
-server_name: "matrix.laziza.ru"
-public_baseurl: "https://matrix.laziza.ru/"
+server_name: "matrix.linuxa.ru"
+public_baseurl: "https://matrix.linuxa.ru/"
 report_stats: false
 
 listeners:
@@ -30,7 +30,7 @@ enable_3pid_changes: false
 
 push:
   include:
-    - url: "https://matrix.laziza.ru/_matrix/push/v1/notify"
+    - url: "https://matrix.linuxa.ru/_matrix/push/v1/notify"
 
 media_store_path: "/data/media_store"
 
@@ -39,14 +39,14 @@ experimental_features:
   m.call.voip: true
 
 turn_uris:
-  - "turn:matrix.laziza.ru:3478?transport=udp"
-  - "turn:matrix.laziza.ru:3478?transport=tcp"
+  - "turn:matrix.linuxa.ru:3478?transport=udp"
+  - "turn:matrix.linuxa.ru:3478?transport=tcp"
 turn_shared_secret: "SuperTurnPass123"
 turn_user_lifetime: 86400000
 
 # 📞 Jitsi — исправлено
 jitsi:
-  preferred_domain: meet.laziza.ru   # Изменено: добавлено, чтобы звонки шли через Jitsi
+  preferred_domain: meet.linuxa.ru   # Изменено: добавлено, чтобы звонки шли через Jitsi
 
 modules: []
 
